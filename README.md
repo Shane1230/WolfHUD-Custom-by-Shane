@@ -16,6 +16,13 @@ https://github.com/Kamikaze94/WolfHUD
 Show English [Changelog](https://github.com/Shane1230/WolfHUD-Custom-by-Shane?tab=readme-ov-file#changelog)
 ## 변경사항
 
+### 7.0.2
+- 브리핑룸에서 레이턴시 표시 추가
+- 크라임넷 필터 리셋 버튼 삭제
+- 크리스마스 테마 하이스트 활동상태 추가
+- 해상도 변경 시 주사율 변경 메뉴 추가 (주사율 설정은 전체화면에서만 작동합니다.)
+- 게임 첫 로딩 진입 시 현재 설정된 밝기를 강제로 재적용합니다. (재실행 시 기본값으로 초기화되는 문제를 해결하기 위함)
+---
 ### 7.0.1 (Diesel 3.0)
 - 64비트 패치 이후 팀원 로드아웃에서 무기 스킨이 제대로 보이지 않던 문제 해결
 - 낙찰 활동상태 추가 및 허드리스트 정보 추가

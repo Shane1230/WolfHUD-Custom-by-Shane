@@ -17,7 +17,7 @@ if string.lower(RequiredScript) == "lib/managers/hud/newhudstatsscreen" then
 	local _create_mutators_list_original = HUDStatsScreen._create_mutators_list
 	local _create_tracked_list_original = HUDStatsScreen._create_tracked_list
 	local loot_value_updated_original = HUDStatsScreen.loot_value_updated
-	
+
 	-- game original left stats (U199.3)
 	function HUDStatsScreen:recreate_left()
 		self._left:clear()
@@ -173,10 +173,10 @@ if string.lower(RequiredScript) == "lib/managers/hud/newhudstatsscreen" then
 
 			placer:new_row()
 		end
-		
+
 		--mission object
 		if not self._USING_CREW_LOADOUT then
-		
+
 			placer:add_bottom(self._left:fine_text({
 				vertical = "top",
 				align = "left",
@@ -437,7 +437,7 @@ if string.lower(RequiredScript) == "lib/managers/hud/newhudstatsscreen" then
 		local clock_panel = self:_create_clock(self._right)
 		clock_panel:set_right(self._right:w() - self._rightpos[2])
 		clock_panel:set_y(self._rightpos[2])
-		
+
 		if WolfHUD:getSetting({"TabStats", "LPI_SKILLS"}, true) then
 			--LPI style crew skills		
 			_G.LobbyPlayerInfo = _G.LobbyPlayerInfo or {}
@@ -447,15 +447,15 @@ if string.lower(RequiredScript) == "lib/managers/hud/newhudstatsscreen" then
 				'',
 				'%s:%02u %02u %02u  %s:%02u %02u %02u  %s:%02u %02u %02u  %s:%02u %02u %02u  %s:%02u %02u %02u' -- for hudstatsscreen
 			}
-			
+
 			LobbyPlayerInfo._abbreviation_length_v = 3
-			
+
 			if _G.PD2KR or WolfHUD:getSetting({"LANGUAGE"}) == "korean" then
 				LobbyPlayerInfo._abbreviation_length_v = 2
 			elseif BLT.Localization._current == 'cht' or BLT.Localization._current == 'zh-cn' then
 				LobbyPlayerInfo._abbreviation_length_v = 2
 			end
-			
+
 			function LobbyPlayerInfo:GetPerkTextId(perk_id, outfit)
 				if perk_id and tonumber(perk_id) <= #tweak_data.skilltree.specializations then
 					return 'st_spec_' .. tostring(perk_id)
@@ -463,7 +463,7 @@ if string.lower(RequiredScript) == "lib/managers/hud/newhudstatsscreen" then
 					return 'lpi_fake_deck'
 				end
 			end
-			
+
 			function LobbyPlayerInfo:GetPerkText(perk_id)
 				return managers.localization:text('menu_' .. self:GetPerkTextId(perk_id))
 			end
@@ -475,12 +475,12 @@ if string.lower(RequiredScript) == "lib/managers/hud/newhudstatsscreen" then
 					return self._abbreviation_length_v
 				end
 			end
-			
+
 			local right_panel = self._right
 			if not right_panel then
 				return
 			end
-			
+
 			local r = right_panel:w() - 10 --right_panel:w()
 			local placer = UiPlacer:new(20, 472) --(20, 350) --460
 
@@ -1593,7 +1593,7 @@ elseif string.lower(RequiredScript) == "lib/managers/statisticsmanager" then
 	end
 elseif string.lower(RequiredScript) == "lib/units/enemies/cop/copdamage" and not CopDamage._tab_stats_loaded then
     CopDamage._tab_stats_loaded = true
-	
+
 	local _on_damage_received_original = CopDamage._on_damage_received
 
 	function CopDamage:_on_damage_received(damage_info, ...)

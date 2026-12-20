@@ -1,6 +1,4 @@
 {
-	"hud_int_hold_grab_the_bag" : "$INTERACT 키 를 눌러서 $BAG 을(를) 들기",
-
 	"wolfhud_dialog_force_start_title" : "강제로 게임을 시작할까요?",
 	"wolfhud_dialog_force_start_desc" : "정말로 강제로 게임을 시작하시겠습니까?\n이 기능을 잠수 플레이어, 버그걸린 로비일때만 사용해주세요.\n그리고 모든 플레이어가 무기를 바꿀 시간도 주시구요.\n\n감사합니다 :)",
 	"wolfhud_dialog_install_title" : "설치: $NAME",
@@ -120,7 +118,6 @@
 	"wolfhud_hudlist_loot_papers" : "문서",
 	"wolfhud_hudlist_loot_neo2" : "NEO-2",
 	"wolfhud_hudlist_loot_dbreaker" : "브리칭",
-	"wolfhud_hudlist_loot_artifact" : "아티팩",
 	"wolfhud_hudlist_loot_meth" : "메스암",
 	"wolfhud_hudlist_loot_prototype" : "프로토",
 	"wolfhud_hudlist_loot_diamonds" : "다이아",
@@ -1067,12 +1064,10 @@
 	"wolfhud_etc_options_name" : "기타 옵션 설정",
 	"wolfhud_etc_options_help" : "항목이 따로 없는 설정 메뉴들이 모여있는 곳입니다.",
 
-	"lpi_packet_loss" : "packet loss",
-	"menu_lpi_fake_deck" : "Fake deck",
-
-	"Tarti" : "Tarti",
+	"lpi_packet_loss" : "패킷 손실",
+	"menu_lpi_fake_deck" : "커스텀 퍽덱",
 
 	"hud_int_dispose_corpse" : "$BTN_INTERACT; 키를 길게 눌러 시체 처리",
-
+	"hud_int_hold_grab_the_bag" : "$INTERACT 키를 눌러 $BAG 들기",
 	"heist_contact_custom" : " 커스텀 하이스트"
 }

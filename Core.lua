@@ -9,7 +9,7 @@ if not _G.WolfHUD then
 	WolfHUD.notifications = {}
 	WolfHUD.settings = {}
 	WolfHUD.tweak_data = {}
-	
+
 	if not BLT.Keybinds:get_keybind("buy_all_asset_keybind"):HasKey() then
 		BLT.Keybinds:get_keybind("buy_all_asset_keybind"):SetKey("e")
 	end
@@ -19,7 +19,7 @@ if not _G.WolfHUD then
 	if not BLT.Keybinds:get_keybind("next_profile"):HasKey() then
 		BLT.Keybinds:get_keybind("next_profile"):SetKey("right")
 	end
-	
+
 	function WolfHUD:Reset()
 		local default_lang = "english"
 		for _, filename in pairs(file.GetFiles(self.mod_path .. "/loc/")) do
@@ -1356,7 +1356,7 @@ if not _G.WolfHUD then
 		end
 		loc:add_localized_strings(localized_strings)
 	end)
-	
+
 	--original wolfhud update notice
 	--[[Hooks:Add("MenuManagerOnOpenMenu", "MenuManagerOnOpenMenu_WolfHUDCore", function(menu_manager, menu_name, position)
 		if menu_name == "menu_main" then

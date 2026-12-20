@@ -429,7 +429,7 @@ elseif requiredScript == "lib/managers/preplanningmanager" then
 					self:vote_on_plan(data.type, id)
 				end
 				managers.preplanning:notify_user("wolfhud_preplanning_msg_loaded_old_format", {}, true)
-				
+
 			else
 				for i, data in ipairs(saved_votes) do
 					if managers.preplanning:can_vote_on_plan(data.type, managers.network:session():local_peer():id()) then

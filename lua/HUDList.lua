@@ -187,7 +187,7 @@ if string.lower(RequiredScript) == "lib/managers/hudmanagerpd2" then
 		right_list_progress_alpha 		= WolfHUD:getSetting({"HUDList", "right_list_progress_alpha"}, 0.4),
 		left_list_progress_alpha 		= WolfHUD:getSetting({"HUDList", "left_list_progress_alpha"}, 0.4),
 		buff_list_progress_alpha 		= WolfHUD:getSetting({"HUDList", "buff_list_progress_alpha"}, 1.0),
-		
+
 		timers_in_seconds 				= WolfHUD:getSetting({"HUDList", "timers_in_seconds"}, false),
 
 		--Left side list
@@ -341,7 +341,7 @@ if string.lower(RequiredScript) == "lib/managers/hudmanagerpd2" then
 		civ_hostage =				{ type_id = "civ_hostage",	category = "hostages",	force_update = { "civ", "civilians" } 				},
 		cop_minion =				{ type_id = "minion",		category = "minions",	force_update = { "cop", "enemies" } 				},
 		sec_minion =				{ type_id = "minion",		category = "minions",	force_update = { "security", "enemies" }			},
-		
+
 		--Restoration Overhaul Enemies
 		boom = 						{ type_id = "grenadier",	category = "enemies",	long_name = "wolfhud_enemy_boom" 					},
 		omnia_lpf = 				{ type_id = "cop",			category = "enemies",	long_name = "wolfhud_enemy_omnia_lpf" 				},
@@ -3203,7 +3203,7 @@ if string.lower(RequiredScript) == "lib/managers/hudmanagerpd2" then
 		aggregate =		{ text = "", no_localize = true },	--Aggregated loot
 
 		armor =			{ text = "wolfhud_hudlist_loot_armor", 		priority = 1 }, -- Shadow Raid
-		artifact =		{ text = "wolfhud_hudlist_loot_artifact", 	priority = 1 },	-- Shadow Raid, The Diamond
+		artifact =		{ text = "hud_carry_artifact", 				priority = 1 },	-- Shadow Raid, The Diamond
 		bike = 			{ text = "hud_carry_bike_part", 			priority = 1 },	-- Biker Heist
 		bomb =			{ text = "wolfhud_hudlist_loot_bomb", 		priority = 1 },	-- Bomb Forest & Dockyard, Murky Station EMP
 		coke =			{ text = "hud_carry_coke", 					priority = 1 },
@@ -4660,7 +4660,7 @@ if string.lower(RequiredScript) == "lib/managers/hudmanagerpd2" then
 			self._level:set_text(string.format("Lv. %i", data.upgrade_level))
 			self._level:set_x(self._blocks_pager and (self._upgrade_lvl3:w() - 2) or 0)
 			self._level:set_w(self._panel:w() * (self._blocks_pager and 0.6 or 1))
-			
+
 			if data.upgrade_level < 3 then
 				if data.upgrade_level < 2 then
 					self._level:set_color( Color('FF2020') )
@@ -6876,7 +6876,7 @@ if string.lower(RequiredScript) == "lib/managers/objectinteractionmanager" then
 			managers.gameinfo:register_listener("pager_contour_remover", "pager", "set_answered", callback(nil, _G, "pager_answered_clbk"))
 		end
 	end
-	
+
 	function pager_answered_clbk(event, key, data)
 		managers.enemy:add_delayed_clbk("contour_remove_" .. key, callback(nil, _G, "remove_answered_pager_contour_clbk", data.unit), Application:time() + 0.01)
 	end

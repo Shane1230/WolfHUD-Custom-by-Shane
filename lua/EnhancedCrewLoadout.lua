@@ -599,6 +599,50 @@ elseif string.lower(RequiredScript) == "lib/managers/menu/missionbriefinggui" th
 			self._team_loadout_item:update(t, dt)
 		end
 	end
+
+	-- Briefingroom ping update
+	Hooks:PostHook(MissionBriefingGui, "update", "BriefingPlayerLatencyUpdate", function(self)
+		for peer_id = 1, tweak_data.max_players do
+			local slot_panel = managers.hud._hud_mission_briefing._ready_slot_panel:child("slot_" .. tostring(peer_id))
+
+			if slot_panel then
+				local peer = managers.network:session():peer(peer_id)
+				if peer then
+					local ping = peer:qos().ping
+					if ping > 0 then
+						local msPing = math.floor(ping) .. "ms"
+						slot_panel:child("latency"):set_visible(true)
+						slot_panel:child("latency"):set_text(msPing)
+						slot_panel:child("latency"):set_color(ping < 75 and Color("C2FC97") or ping < 150 and Color("CEA168") or Color("E24E4E"))
+					end
+				else
+					slot_panel:child("latency"):set_visible(false)
+				end
+			end
+		end
+	end)
+elseif string.lower(RequiredScript) == "lib/managers/hud/hudmissionbriefing" then
+	-- Add briefingroom ping
+	Hooks:PostHook(HUDMissionBriefing, "init", "BriefingPlayerLatencyInit", function(self)
+		for i = 1, tweak_data.max_players do
+			local slot_panel = self._ready_slot_panel:child("slot_" .. tostring(i))	
+			if slot_panel then
+				local latency = slot_panel:text({
+					name = "latency",
+					vertical = "center",
+					align = "center",
+					text = "",
+					visible = true,
+					font = tweak_data.menu.pd2_small_font,
+					font_size = tweak_data.menu.pd2_small_font_size * 0.8,
+					color = tweak_data.screen_colors.text:with_alpha(0.5)
+				})
+
+				local status = slot_panel:child("status")
+				latency:set_right(status:right() + status:w() - 75)
+			end
+		end
+	end)
 elseif string.lower(RequiredScript) == "lib/managers/hud/newhudstatsscreen" then
 	local recreate_left_original = HUDStatsScreen.recreate_left
 	local show_original = HUDStatsScreen.show

@@ -91,7 +91,7 @@ if string.lower(RequiredScript) == "lib/managers/menumanager" then
 
 		local results = { MenuCrimeNetContractInitiator_modify_node_orig(self, original_node, data, ...) }
 		local node = table.remove(results, 1)
-		
+
 		if data.customize_contract then
 			local diff_item = node:item("difficulty")
 			if diff_item then
@@ -103,12 +103,12 @@ if string.lower(RequiredScript) == "lib/managers/menumanager" then
 				od_item:set_value(data.one_down and "on" or "off")
 			end
 		end
-		
+
 		return node, unpack(results or {})
 	end
 
 	-- sync infamy level in lobby
-		local function sync_lobby_info()
+	local function sync_lobby_info()
 		if managers.network and managers.network:session() then
 			local level = managers.experience:current_level()
 			local rank = managers.experience:current_rank()
@@ -118,6 +118,93 @@ if string.lower(RequiredScript) == "lib/managers/menumanager" then
 	Hooks:PostHook(MenuCallbackHandler, "_increase_infamous", "infamy_in_lobby_increase_infamous", sync_lobby_info)
 	Hooks:PostHook(MenuCallbackHandler, "_increase_infamous_with_prestige", "infamy_in_lobby_increase_infamous_with_prestige", sync_lobby_info)
 
+	-- add refresh rate option
+	function MenuCallbackHandler:is_current_refresh_rate(item)
+		return item:name() == string.format("%d Hz", RenderSettings.resolution.z)
+	end
+
+	Hooks:PostHook(MenuResolutionCreator, "modify_node", "add_refresh_option", function(self, node, res_string, modes)
+		local new_node = deep_clone(node)
+		if modes then
+			local node_params = new_node:parameters()
+			node_params.topic_id = res_string
+			node_params.localize = false
+
+			for _, res in ipairs(modes) do
+				local mode_string = string.format("%d Hz", res.z)
+				local params = {
+					name = mode_string,
+					text_id = mode_string,
+					callback = "change_resolution",
+					resolution = res,
+					localize = "false",
+					icon = "guis/textures/scrollarrow",
+					icon_rotation = 90,
+					icon_visible_callback = "is_current_refresh_rate"
+				}
+
+				local new_item = new_node:create_item(nil, params)
+				new_node:add_item(new_item)
+			end
+		else
+			local include_refresh_rates = RenderSettings.fullscreen
+			local node_name = new_node:parameters().name
+
+			-- collect different resolutions and determine what items to create
+			local available_modes, items_to_create = {}, {}
+			for _, res in ipairs(RenderSettings.modes) do
+				local res_string = string.format("%d x %d", res.x, res.y)
+				local mode = available_modes[res_string]
+				if mode ~= nil and include_refresh_rates then
+					table.insert(mode, res)
+				elseif mode == nil then
+					mode = { res }
+					available_modes[res_string] = mode
+
+					table.insert(items_to_create, {
+						name = res_string,
+						text_id = res_string,
+						resolution = res,
+						modes = mode,
+						localize = "false",
+						icon = "guis/textures/scrollarrow",
+						icon_rotation = 90,
+						icon_visible_callback = "is_current_resolution"
+					})
+				end
+			end
+
+			-- create items
+			for _, params in ipairs(items_to_create) do
+				if #params.modes > 1 then
+					params.next_node = node_name
+					params.next_node_parameters = { params.name, params.modes }
+				else
+					params.callback = "change_resolution"
+				end
+				new_node:add_item(new_node:create_item(nil, params))
+			end
+		end
+
+		managers.menu:add_back_button(new_node)
+		return new_node
+	end)
+
+	-- highlight current HZ
+	Hooks:PostHook(MenuOptionInitiator, "modify_resolution", "res_modify", function(self, node)
+		local item_name = string.format("%d Hz", RenderSettings.resolution.z)
+		if not node:item(item_name) then
+			item_name = string.format("%d x %d", RenderSettings.resolution.x, RenderSettings.resolution.y)
+		end
+
+		node:set_default_item_name(item_name)
+		return node
+	end)
+
+	-- Hide CrimeNET filters reset button
+	Hooks:PostHook(MenuCrimeNetFiltersInitiator,"add_filters","hide_crimenet_filters_reset_button",function(self,node)
+		node:delete_item("reset_filters")
+	end)
 elseif string.lower(RequiredScript) == "lib/managers/menu/blackmarketgui" then
 	--Always enable mod mini icons, put ghost icon behind silent weapon names
 	local populate_weapon_category_new_original = BlackMarketGui.populate_weapon_category_new
@@ -959,15 +1046,15 @@ elseif string.lower(RequiredScript) == "lib/managers/social_hub/lobbycodemenucom
 		self._lobby_id_text:set_y(25)
 		self._id_text:set_y(25)
 		self._code_hidden_text:set_y(25)
-		
+
 		--hide code button
 		self._lower_panel:set_y(0)
 		self._hide_code_text:set_y(0)
-		
+
 		--copy button
 		self._button_panel:set_center_y(self._id_text:center_y())
 		self._copied_code_text:set_bottom(self._button_panel:top() + 2)
-		
+
 		self._code_hider:set_alpha(0) --background blur
 	end)
 

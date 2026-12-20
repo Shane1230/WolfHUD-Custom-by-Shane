@@ -117,7 +117,7 @@ elseif RequiredScript == "lib/units/weapons/weaponlaser" then
 
 	function WeaponLaser:color()	--OVERWRITE
 		local theme = self._themes[self._theme_type] or self._themes.default
-		
+
 		if theme and theme.brush then
 			return Color(theme.brush:unpack())
 		end
@@ -215,7 +215,7 @@ elseif RequiredScript == "lib/units/weapons/weaponflashlight" then
 
 	function WeaponFlashLight:color()	--OVERWRITE
 		local theme = self._themes[self._theme_type]
-		
+
 		if theme and theme.light then
 			return Color(theme.light:unpack())
 		end
@@ -275,7 +275,7 @@ elseif RequiredScript == "lib/units/weapons/weaponflashlight" then
 	function WeaponFlashLight:_set_colors(light)
 		local theme = self._themes[self._theme_type]
 		local light = light or theme and theme.light
-		
+
 		if light then
 			--self._light:set_color(light * (theme.brightness or 1) * (self._current_intensity or 1) * (self._intensity_modifier or 1))
 			local light_color = Color(light.x, light.y, light.z) * (theme.brightness or 1) * (self._current_intensity or 1) * (self._intensity_modifier or 1)
@@ -353,7 +353,7 @@ if string.lower(RequiredScript) == "lib/units/weapons/newraycastweaponbase" then
 				if base and base.GADGET_TYPE and base.GADGET_TYPE == (WeaponLaser.GADGET_TYPE or "") then
 					self:set_gadget_on(i or 0, false, self._gadgets)
 					self._last_gadget_idx = self._gadget_on
-					
+
 					local owner = managers.player:player_unit()
 					if owner then
 						owner:inventory()._was_gadget_on = self._gadget_on	-- Prevent inventory from restoring wrong gadget state

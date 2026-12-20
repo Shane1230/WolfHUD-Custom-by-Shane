@@ -148,4 +148,9 @@ elseif string.lower(RequiredScript) == "lib/managers/moneymanager" then
 		local total = math.round(self:total_collected())
 		return managers.experience:cash_string(total)
 	end
+elseif string.lower(RequiredScript) == "lib/states/menutitlescreenstate" then
+	Hooks:PostHook(MenuTitlescreenState, "at_enter", "reload_brightness", function(self)
+		local current_brightness = managers.user:get_setting("brightness")
+		managers.menu:brightness_changed("brightness", nil, current_brightness)
+	end)
 end

@@ -133,7 +133,7 @@ elseif RequiredScript == "lib/managers/hud/hudteammate" then
 			end
 		end
 		set_name_original(self, name,...)
-		
+
 		self:_truncate_name()
 		DelayedCalls:Add("Delayed_Truncate_Name_" .. tostring(self._id or ""), 0.01, function()
 			if alive(self._panel) then

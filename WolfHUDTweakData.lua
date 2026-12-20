@@ -224,7 +224,7 @@ function WolfHUDTweakData:init()
 		[ "ecp_male" ] 							= { default = "menu_ecp_male" },
 		[ "ecp_female" ] 						= { default = "menu_ecp_female" },
 		[ "joy" ] 								= { default = "menu_joy" },
-		
+
 		--Restoration Overhaul Enemies
 		["boom"] 								= { default = "wolfhud_enemy_boom" },
 		["omnia_lpf"] 							= { default = "wolfhud_enemy_omnia_lpf" },

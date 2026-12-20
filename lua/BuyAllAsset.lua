@@ -58,10 +58,10 @@ elseif string.lower(RequiredScript) == "lib/managers/menu/missionbriefinggui" th
 	local confirm_pressed_original = AssetsItem.confirm_pressed
 	local mouse_moved_original = AssetsItem.mouse_moved
 	local mouse_pressed_original = AssetsItem.mouse_pressed
-	
+
 	function AssetsItem:create_assets(...)
 		create_assets_original(self, ...)
-		
+
 		--hide original buy all asset
 		if self.buy_all_button then
 			self.buy_all_button:hide()
@@ -80,7 +80,7 @@ elseif string.lower(RequiredScript) == "lib/managers/menu/missionbriefinggui" th
 		})
 
 		self:update_buy_all_btn()
-		
+
 		--add original buy all asset on bottom
 		if not managers.preplanning:has_current_level_preplanning() and managers.menu:is_pc_controller() then
 			self.buy_all_button = self._panel:text({

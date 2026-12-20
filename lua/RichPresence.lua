@@ -43,7 +43,7 @@ if WolfHUD:getSetting({"ETC", "Rich_Presence", "CUSTOM_RICH_PRESENCE"}, true) th
 
 						local num_players = managers.network:session():amount_of_alive_players()
 
-					
+
 						-- Determine game state
 						if _G.game_state_machine and (_G.game_state_machine:current_state_name() == "menu_main" or _G.game_state_machine:current_state_name() == "ingame_lobby_menu") then
 							game_state = "lobby"
@@ -226,8 +226,11 @@ if WolfHUD:getSetting({"ETC", "Rich_Presence", "CUSTOM_RICH_PRESENCE"}, true) th
 				["#Level_welcome_to_the_jungle_1"] = 	"Club House",
 				["#Level_welcome_to_the_jungle_2"] = 	"Engine Problem",
 				["#Job_hox"] = 					"Hoxton Breakout",				-- Hoxton Breakout
+				["#Job_hox_xmas"] = 			"Hoxton Breakout",	
 				["#Level_hox_1"] = 				"The Breakout",
 				["#Level_hox_2"] = 				"The Search",
+				["#Level_hox_1_xmas"] = 		"The Breakout",
+				["#Level_hox_2_xmas"] = 		"The Search",
 				["#Job_mia"] = 					"Hotline Miami",				-- Hotline Miami
 				["#Level_mia_1"] = 				"Hotline Miami",
 				["#Level_mia_2"] = 				"Four Floors",
@@ -273,6 +276,8 @@ if WolfHUD:getSetting({"ETC", "Rich_Presence", "CUSTOM_RICH_PRESENCE"}, true) th
 				["#Level_roberts"] = 			"GO Bank",
 				["#Job_tag"] = 					"Breakin' Feds",
 				["#Level_tag"] = 				"Breakin' Feds",
+				["#Job_tag_xmas"] = 			"Breakin' Feds",
+				["#Level_tag_xmas"] = 			"Breakin' Feds",
 				["#Job_dark"] = 				"Murky Station",
 				["#Level_dark"] = 				"Murky Station",
 				["#Level_wwh"] = 				"Alaskan Deal",
@@ -352,6 +357,8 @@ if WolfHUD:getSetting({"ETC", "Rich_Presence", "CUSTOM_RICH_PRESENCE"}, true) th
 				["#Level_pex"] = 				"Breakfast in Tijuana",
 				["#Job_fex"] = 					"Buluc's Mansion",
 				["#Level_fex"] = 				"Buluc's Mansion",
+				["#Job_fex_xmas"] = 			"Buluc's Mansion",
+				["#Level_fex_xmas"] = 			"Buluc's Mansion",
 				["#Job_chas"] =					"Dragon Heist",
 				["#Level_chas"] =				"Dragon Heist",
 				["#Job_sand"] =					"Ukrainian Prisoner",
@@ -496,7 +503,7 @@ if WolfHUD:getSetting({"ETC", "Rich_Presence", "CUSTOM_RICH_PRESENCE"}, true) th
 				end
 			end
 		end
-		
+
 		Hooks:PostHook(SkirmishManager, "sync_start_assault", "refresh_holdout_wave", function()
 			managers.platform:refresh_rich_presence_state()
 		end)
